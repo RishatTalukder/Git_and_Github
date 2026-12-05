@@ -217,6 +217,23 @@ You use can use `git log --oneline` to get a short summary of the commits.
 
 Only the commit messeges are shown.
 
+# Ignoring Files
+
+If you've aded a file to the staging area but you don't want it to be tracked by git than You can remove files and directories from being tracked by git.
+
+```bash
+git rm --cached test.txt
+```
+
+This will remove `test.txt` from the staging area.
+
+If you want to ignore a file from being tracked by git you have to make a new file named `.gitignore` in your project folder.
+
+Then you can add names of files/directories to ignore.
+
+Now comed the part where you ask, but where is `github`?
+
+
 # Using git with vscode
 
 If you use vs code as your default work environment, vscode comes built in with a nice version control manager in the sidebar.
