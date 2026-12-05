@@ -233,6 +233,100 @@ Then you can add names of files/directories to ignore.
 
 Now comed the part where you ask, but where is `github`?
 
+# GitHub
+
+GitHub is a platform for hosting `git repositories`. Simply it is a cloud server where you can create a main folder (a repository) for almost any kind of project. Think of it as a backup folder.
+
+You can do a lot of things with github. But here's a few things you should know.
+
+Everything you can do with git, you can do with github. But first you have to create a github account.
+
+So, go to [github.com](https://github.com/) and create an account.
+
+After logging in you should see something like this.
+
+![alt text](image-10.png)
+
+Click on you profile icon in the top right corner and in the drop down menu click on `Repositories`.
+
+Their you'll see an option to create a new repository.
+
+Click on that and give a name to the repository. Go down and click on `Create repository` button.
+
+That's it a new github repository that will hold your project.
+
+You'll be redirected to a new page.
+
+![alt text](image-11.png)
+
+And you can just follow the instructions there.
+
+We already have a existing repository. So, open the folder in your terminal again and type:
+
+```bash
+git remote add origin <you repository link>
+```
+
+This will link your local repository to your github repository.
+
+Now, you have to create a main branch that will hold your code.
+
+```bash
+git branch -M main
+```
+
+> `-M` flag is used to create a main branch. In your local the main branch will be called master. You can also name it master if you prefer.
+
+Now, you have to push your local repository to your github repository.
+
+```bash
+git push -u origin main
+```
+
+Now before we upload the code I must confess. Present github is a pain to configure from terminal. And to make our work easier, I'm going to use [github cli](https://cli.github.com/).
+
+We have to install it first.
+
+So, If you're in windows type this:
+
+```bash
+winget install --id GitHub.cli
+```
+
+Or, If you're in Ubunutu type this:
+
+```bash
+sudo apt install gh  
+```
+
+Now, WE have to set our github login details.
+
+```bash
+gh auth login
+```
+
+You'll be promted some questions. 
+
+- Choose `github.com`
+- Then choose `HTTPS`
+- Then choose `Yes`
+- Then choose `Open in browser/login in browser`
+- Now follow the instructions there.
+  - Copy the token.
+  - Press enter and your browser should open a new page for authorization.
+  - Paste the token you just copied and conitnue. Authorize the device.
+  - Finally press enter in the terminal and done.
+
+We can now upload our code to github.
+
+```bash
+git push -u origin main
+```
+
+
+And done.
+
+Now go to github in the browser and open your repository. You should see an exact copy of your local repository.
 
 # Using git with vscode
 
