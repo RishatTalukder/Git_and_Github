@@ -328,6 +328,8 @@ And done.
 
 Now go to github in the browser and open your repository. You should see an exact copy of your local repository.
 
+Now, you can do your commits and when you want you can push your changes to github to save them and use anywhere.
+
 # Using git with vscode
 
 If you use vs code as your default work environment, vscode comes built in with a nice version control manager in the sidebar.
