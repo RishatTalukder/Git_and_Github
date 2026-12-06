@@ -17,7 +17,7 @@ git --version
 ```
 
 if you see something like this:
-![alt text](image.png)
+![alt text](images/image.png)
 
 You are all good to go.
 
@@ -75,7 +75,7 @@ git init
 
 After running this command you should see something like this:
 
-![alt text](image-1.png)
+![alt text](images/image-1.png)
 
 You might get overwhelmed but the last line is the most important one.
 
@@ -95,7 +95,7 @@ git status
 
 After running this command you will see some usefull information.
 
-![alt text](image-3.png)
+![alt text](images/image-3.png)
 
 First line is `On branch master`. This tell you the name of the branch you are currently working on.
 
@@ -149,7 +149,7 @@ Now, git will actively track the changes you made to the file.
 
 You can check by typing git status again.
 
-![alt text](image-2.png)
+![alt text](images/image-2.png)
 
 As you can see only the `test.txt` file is now being tracked. Other file are still being ignored.
 
@@ -159,7 +159,7 @@ You can also stage every untracked file all at once.
 git add .
 ```
 
-![alt text](image-4.png)
+![alt text](images/image-4.png)
 
 # Git Commit
 
@@ -179,7 +179,7 @@ git commit -m "first commit"
 
 After pressing enter you should see something like this.
 
-![alt text](image-5.png)
+![alt text](images/image-5.png)
 
 You can see which files you've saved and the commit messege you used.
 
@@ -193,19 +193,19 @@ You can check all the commits by typing:
 git log
 ```
 
-![alt text](image-6.png)
+![alt text](images/image-6.png)
 
 You can see all the commits done in a branch by `git log`.
 
 I'll make a new file named `test.css` and commit it just to show you how usefull git log is.
 
-![alt text](image-7.png)
+![alt text](images/image-7.png)
 
 ```bash
 git log
 ```
 
-![alt text](image-8.png)
+![alt text](images/image-8.png)
 
 > If you having trouble getting out of this screen just press `q`.
 
@@ -213,7 +213,7 @@ So much information about is being stored in the logs. But here's a problem when
 
 You use can use `git log --oneline` to get a short summary of the commits.
 
-![alt text](image-9.png)
+![alt text](images/image-9.png)
 
 Only the commit messeges are shown.
 
@@ -245,7 +245,7 @@ So, go to [github.com](https://github.com/) and create an account.
 
 After logging in you should see something like this.
 
-![alt text](image-10.png)
+![alt text](images/image-10.png)
 
 Click on you profile icon in the top right corner and in the drop down menu click on `Repositories`.
 
@@ -257,7 +257,7 @@ That's it a new github repository that will hold your project.
 
 You'll be redirected to a new page.
 
-![alt text](image-11.png)
+![alt text](images/image-11.png)
 
 And you can just follow the instructions there.
 
