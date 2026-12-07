@@ -1,344 +1,770 @@
-# Git_and_Github
+# Git and GitHub
 
-A repository of the Learning Git & Github in youtube
+A repository for learning Git & GitHub on YouTube.
 
-This repository contains dummy files and directories for practicing git and github
+This repository contains dummy files and directories for practicing Git and GitHub.
 
 ## Installation
 
-On windows you can install git fromt their [official website.](https://git-scm.com/)
+On Windows, you can install Git from its [official website](https://git-scm.com/).
 
-If you are in linux git should already be installed in your system. And if not than you can also install the linux version of git from the same website.
+If you're using Linux, Git might already be installed on your system. If it isn't, you can install it using your distribution's package manager or download it from the same website.
 
-Only thing you need is to open your terminal and type:
+Open your terminal and type:
 
 ```bash
 git --version
 ```
 
-if you see something like this:
-![alt text](images/README/image.png)
+If you see something like this:
 
-You are all good to go.
+![Git version output](images/README/image.png)
 
-# What is Git and Github?
+You're all good to go.
 
-Git is a distributed version control system. Emphasis on the distributed.
+# What are Git and GitHub?
 
-Github is a platform for hosting `git repositories`.
+Git is a **distributed version control system**. Emphasis on *distributed*.
 
-Too many fancy lingo going on. Let me elaborate.
+GitHub is a platform for hosting Git repositories.
 
-Git is a tracking too. Not like a GPS but more like text change tracker.
+Too much fancy lingo? Let me elaborate.
 
-Let's say you are making a tik-tac-toe game with some of your friends. 
+Git is basically a change-tracking tool. Not like a GPS, but more like a tracker for changes in your project.
 
-The game will have multiple files, and it won't be a very smart decision to work on the game in a single PC.
+Let's say you're making a tic-tac-toe game with three of your friends.
 
-So, you and your three friends decide to code from your own laptops at home. This is where Git comes in.
+The game will have multiple files, and it wouldn't be a very smart idea for everyone to work on the same PC. So, you and your friends decide to code from your own laptops at home.
 
-Since Git is distributed, each one of you gets an exact, identical copy of the entire game folder on your own computer. You don't need the internet to work. If you are writing the code to check who wins the game, Git sits on your laptop and tracks every line of text you change. If you make a mistake and break the code, Git lets you roll back to a version from an hour ago when it still worked.
+This is where Git comes in.
 
-But right now, your laptop only knows about your changes. It has no idea what your friends are doing on their laptops.
+Since Git is distributed, each of you can have a complete copy of the repository, including its project history, on your own computer. You don't need an internet connection to make commits or work on your local copy.
 
-That is why you need GitHub.
+If you're writing the logic to check who wins the game, Git can keep track of the changes you make. If you break something, you can inspect an earlier commit and restore the parts you need.
 
-GitHub is the central cloud server where you create a main folder (a repository) for your tic-tac-toe game. When you finish the winning logic on your laptop, you send your tracked changes up to GitHub. When your friend finishes building the game grid on their laptop, they send their changes up to GitHub too.
+But there's a catch: your laptop doesn't automatically know what your friends are doing on theirs.
 
-GitHub acts like the ultimate referee. Instead of you guys emailing files back and forth and accidentally deleting each other's code, GitHub takes everyone's separate updates and seamlessly stitches them together into one finished, working game.
+That's where GitHub comes in.
 
-So, you have a very simple way of maintaining your code and working together with a team on a single project.
+GitHub is a hosting platform where you can put a copy of your Git repository online. When you finish the winning logic, you can push your commits to GitHub. Your friend can also push their commits.
+
+But GitHub doesn't magically combine everyone's work. Git provides the tools to integrate changes, and GitHub provides a place where your team can share those changes, review them, and collaborate. If two people change the same part of a file, you may need to resolve a merge conflict.
+
+So, Git helps you maintain the history of your project, while GitHub makes it easier to share that project and collaborate with other people.
 
 # Setting up a Git Repository
 
-> A git repository is a collection of files and directories that are `tracked` by git.
+> A Git repository contains your project's files and the history Git maintains for them.
 
-If you've installed git properly than make a new folder named `anything you want`.
+If you've installed Git properly, create a new folder named whatever you want.
 
-Inside that folder, make 2 or three empty files.
+Inside that folder, create two or three files. I made:
 
-I made a file named `test.txt`, `test.js` and `test.py`.
+- `test.txt`
+- `test.js`
+- `test.py`
 
-Let's just assume this folder is your project folder. Now, open this folder in your terminal.
+Let's assume this is your project folder. Open this folder in your terminal.
 
-Git is mainly a command line tool. So, you have to use the terminal and navigate to your project folder first.
+Git is primarily a command-line tool, so we'll use the terminal for now.
 
-> Git has it's own GUI for easy navigation and management. If you use VS code for your work than it also has a built in git manager in the sidebar named version control.
+> Git also has graphical interfaces. If you use VS Code, it comes with a built-in Git interface in the sidebar called **Source Control**. We'll take a look at it later.
 
 ## Git Init
 
-Now, in the terminal type:
+In your terminal, type:
 
 ```bash
 git init
 ```
 
-After running this command you should see something like this:
+After running this command, you should see something like this:
 
-![alt text](images/README/image-1.png)
+![Git init output](images/README/image-1.png)
 
-You might get overwhelmed but the last line is the most important one.
+You might get overwhelmed, but the last line is the important one:
 
-`Initialized empty Git repository in /home/username/Desktop/git_test/.git/`
+```text
+Initialized empty Git repository in /home/username/Desktop/git_test/.git/
+```
 
-This line is git telling you, 'Bro this folder is mine now. I see everything here.'
+This is Git telling you, "Bro, this folder is mine now. I know where the project history will live."
 
-> After you use this command you shaould take a look inside your folder. You'll see a new folder named `.git` inside your project folder. This folder contains all information about your `git repository`. Any time you make a git repo or clone a git repo you'll see this folder. Any folder containing `.git` will by default be considered as a git repository by your computer.
+After running this command, take a look inside your project folder. You'll see a hidden folder named `.git`.
+
+This folder contains the internal information Git needs to maintain your repository, including its history and configuration. Don't manually edit or delete it unless you know what you're doing.
+
+Whenever you initialize or clone a repository, Git creates this `.git` directory (or, in some worktree/submodule setups, a `.git` file that points to the actual Git directory).
 
 ## Git Status
 
-Now, you might want to know what git is actually seeing.
+Now, you might want to know what Git is actually seeing.
 
 ```bash
 git status
 ```
 
-After running this command you will see some usefull information.
+After running this command, you'll see some useful information.
 
-![alt text](images/README/image-3.png)
+![Git status output](images/README/image-3.png)
 
-First line is `On branch master`. This tell you the name of the branch you are currently working on.
+The first line might say:
 
-> Branches are like separate snapshots of your project. Each branch can be completely separated from each other. a branch acts as an independent timeline or snapshot of your project's history, allowing you to work on new features or bug fixes without affecting the main codebase. I will talk more about branches later.
+```text
+On branch master
+```
 
-The next line says, `no commits yet`, meaning you haven't made any saves to the repository yet.
+This tells you the name of the branch you're currently working on. Depending on your Git configuration, your first branch might instead be named `main`.
 
-> A commit the act of saving `changes` to the repository. It's like saying yes Im happy with the work and I want to save it. This also let's you come back to this exact commit later if you need to. So, a commit works as a checkpoint and a snapshot of your project.
+> A branch is a movable pointer to a line of development in your repository. You can use branches to work on new features or bug fixes without changing the branch you're using as your main line of development. We'll talk more about branches later.
 
-The last line tells you `nothing to commit (create/copy files and use "git add" to track)`. Meaning even though you's repository is initialized and is being tracked git doesn't have any files to monitor. You should use git add command to add the files you want to track.
+The next line might say:
+
+```text
+No commits yet
+```
+
+That means you haven't saved any commits to this repository yet.
+
+> A commit is a checkpoint in your project's history. It records the state of the files you've staged, along with information such as the author, date, and commit message. You can return to or inspect an earlier commit whenever you need to.
+
+The final part might say:
+
+```text
+Untracked files:
+  test.js
+  test.py
+  test.txt
+```
+
+These files exist in your project folder, but Git hasn't started tracking them yet. We'll use `git add` to tell Git which files we want to include in the next commit.
 
 # Git Architecture
 
-The Git architecture mainly has four areas:
+To understand how Git works, let's look at the different places your changes can be.
 
-- The working directory.
-- The staging area.
-- The local repository.
-- The remote repository.
+There are three main local areas, plus an optional remote repository:
 
-The `working directory` referes to the folder you are currently working in. It's where you write your code and files.
+1. The working directory.
+2. The staging area.
+3. The local repository.
+4. The remote repository (optional).
 
-The `staging area` is for storing the changes you made to the files in your working directory before committing them to the repository.
+### 1. Working directory
 
-The `local repository` is a collection of files and directories that are tracked by git. It's where you store your project and its history.
+This is your project folder. It's where you create files, write code, delete things, and make changes.
 
-The `remote repository` is a cloud platform where you can `push` your local repository to. That's where you share your project with others.
+### 2. Staging area
 
-Your code will live in these four areas.
+The staging area is where you prepare changes for your next commit.
 
-# Git config
+You can choose exactly which changes you want to include in a commit. You don't have to commit every change you've made.
 
-For your identification purposes you need to set your name and email.
+### 3. Local repository
+
+This is where Git stores your commits and project history on your computer.
+
+When you run `git commit`, Git creates a new commit from the content you've staged.
+
+### 4. Remote repository
+
+A remote repository is another copy of your repository hosted somewhere else, such as GitHub.
+
+You can push your local commits to a remote repository and fetch other people's commits from it.
+
+Here's how the usual flow looks:
+
+```mermaid
+flowchart LR
+    A["Working directory<br/>Edit your files"] -->|"git add"| B["Staging area<br/>Prepare changes"]
+    B -->|"git commit"| C["Local repository<br/>Save a commit"]
+    C -->|"git push"| D["Remote repository<br/>Share your commits"]
+    D -->|"git fetch / git pull"| C
+```
+
+Your normal workflow is:
+
+- Make changes in the working directory.
+- Stage the changes you want to save using `git add`.
+- Commit those staged changes using `git commit`.
+- Push your commits to GitHub when you want to share them or back them up.
+
+# Git Config
+
+Before making commits, you should set your name and email.
 
 ```bash
 git config --global user.name "Your Name"
 git config --global user.email "Your Email"
 ```
 
-You have to do this because git expects the indentity of the person who is making the commits. It's like a signature.
+Git stores this information in your commits so that people can see who authored them.
+
+The `--global` flag means these settings apply to all repositories for your current operating-system user. You can also configure a different name or email for an individual repository by running the commands without `--global` from inside that repository.
 
 # Git Add
 
-Git add is the command to add files to the staging area from your working directory.
+`git add` takes changes from your working directory and puts them in the staging area.
+
+For example:
 
 ```bash
 git add test.txt
 ```
 
-Now, git will actively track the changes you made to the file.
+Now, `test.txt` is staged and ready to be included in your next commit.
 
-You can check by typing git status again.
+You can check that by typing:
 
-![alt text](images/README/image-2.png)
+```bash
+git status
+```
 
-As you can see only the `test.txt` file is now being tracked. Other file are still being ignored.
+![Git add output](images/README/image-2.png)
 
-You can also stage every untracked file all at once.
+As you can see, `test.txt` is now staged. The other files are still untracked.
+
+You can also stage changes in the current directory and its subdirectories:
 
 ```bash
 git add .
 ```
 
-![alt text](images/README/image-4.png)
+![Git add all output](images/README/image-4.png)
+
+A small but important detail: `git add .` stages changes; it doesn't mean "track absolutely everything forever." Files matched by `.gitignore` are normally left out, and you can always choose individual files instead.
 
 # Git Commit
 
-Commit is the process of taking the staged changes and saving them to the `local repository`.
+A commit is the process of saving the staged changes to your local repository.
 
-> Remember, git commmit will only save the changes you made to the files in the staging area.
+> Remember, `git commit` only includes the changes that are in the staging area. Changes you haven't staged won't be included.
 
-Anything outside the staging area will be ignored.
-
-All the files of the folder is now staging area. Let save it in the repository.
+We've staged all our files. Let's save them:
 
 ```bash
 git commit -m "first commit"
 ```
 
-> When you are commiting something you must add a commit messege to explain what you did. You have to use the `-m` flag to do that.
+When making a commit, you should write a message explaining what you changed. The `-m` flag lets you provide that message directly in the command.
 
-After pressing enter you should see something like this.
+After pressing Enter, you should see something like this:
 
-![alt text](images/README/image-5.png)
+![Git commit output](images/README/image-5.png)
 
-You can see which files you've saved and the commit messege you used.
+You can see which files were included and the commit message you used.
 
-Now, remember when I said a commit is a checkpoint and a snapshot of your project at the time you made the commit.
+Remember: a commit is a checkpoint in your project's history. You can create as many commits as you need. It's generally better to make commits that represent small, meaningful changes rather than saving months of work in one giant commit.
 
 ## Git Log
 
-You can check all the commits by typing:
+You can inspect the commits in your current branch by typing:
 
 ```bash
 git log
 ```
 
-![alt text](images/README/image-6.png)
+![Git log output](images/README/image-6.png)
 
-You can see all the commits done in a branch by `git log`.
+You'll see information about each commit, including its unique ID, author, date, and message.
 
-I'll make a new file named `test.css` and commit it just to show you how usefull git log is.
+I'll create a new file named `test.css` and commit it just to show you how useful `git log` can be.
 
-![alt text](images/README/image-7.png)
+![New file and commit](images/README/image-7.png)
+
+Now run:
 
 ```bash
 git log
 ```
 
-![alt text](images/README/image-8.png)
+![Git log with another commit](images/README/image-8.png)
 
-> If you having trouble getting out of this screen just press `q`.
+> If you're stuck in this screen, just press `q` to exit.
 
-So much information about is being stored in the logs. But here's a problem when you have a lot of commits you don't really need this much information all the time.
+There's a lot of information in the log. But when you have many commits, you might not need all of it every time.
 
-You use can use `git log --oneline` to get a short summary of the commits.
+You can use `git log --oneline` to get a compact summary:
 
-![alt text](images/README/image-9.png)
+```bash
+git log --oneline
+```
 
-Only the commit messeges are shown.
+![Git log oneline output](images/README/image-9.png)
+
+This shows a short commit ID and the commit message for each commit.
 
 # Ignoring Files
 
-If you've aded a file to the staging area but you don't want it to be tracked by git than You can remove files and directories from being tracked by git.
+Not every file in your project should be committed to Git.
+
+For example, you usually don't want to commit:
+
+- Python cache files.
+- Virtual environments.
+- Build output.
+- Log files.
+- Secret files containing API keys or passwords.
+
+To ignore files, create a file named `.gitignore` in your project folder.
+
+Inside it, write the file names, folders, or patterns you want Git to ignore.
+
+For example:
+
+```gitignore
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Logs
+*.log
+
+# Build output
+dist/
+```
+
+Now Git will ignore matching **untracked** files when looking for changes to add.
+
+One important thing: `.gitignore` does not automatically stop tracking files that have already been committed. If a file is already tracked and you want Git to stop tracking it while keeping it on your computer, use:
 
 ```bash
 git rm --cached test.txt
 ```
 
-This will remove `test.txt` from the staging area.
+This removes the file from Git's index (the staging/tracking area) but keeps the actual file in your working directory. You'll need to commit that removal. After that, if the file matches a `.gitignore` rule, Git will ignore it.
 
-If you want to ignore a file from being tracked by git you have to make a new file named `.gitignore` in your project folder.
-
-Then you can add names of files/directories to ignore.
-
-Now comed the part where you ask, but where is `github`?
+Now comes the part where you ask: "But where is GitHub?"
 
 # GitHub
 
-GitHub is a platform for hosting `git repositories`. Simply it is a cloud server where you can create a main folder (a repository) for almost any kind of project. Think of it as a backup folder.
+GitHub is a platform for hosting Git repositories. Think of it as a place where you can store your repository online, share it with other people, and collaborate.
 
-You can do a lot of things with github. But here's a few things you should know.
+You can do a lot of things with GitHub, but let's start with the basics.
 
-Everything you can do with git, you can do with github. But first you have to create a github account.
+First, create an account at [github.com](https://github.com/).
 
-So, go to [github.com](https://github.com/) and create an account.
+After logging in, you'll see something like this:
 
-After logging in you should see something like this.
+![GitHub home page](images/README/image-10.png)
 
-![alt text](images/README/image-10.png)
+Open the **Repositories** section from your profile menu.
 
-Click on you profile icon in the top right corner and in the drop down menu click on `Repositories`.
+You'll find an option to create a new repository. Give it a name and click **Create repository**.
 
-Their you'll see an option to create a new repository.
+That's it! You've created a GitHub repository.
 
-Click on that and give a name to the repository. Go down and click on `Create repository` button.
+You'll be redirected to a page with instructions for connecting an existing local repository:
 
-That's it a new github repository that will hold your project.
+![GitHub repository setup instructions](images/README/image-11.png)
 
-You'll be redirected to a new page.
+We already have a local repository, so let's connect it to GitHub.
 
-![alt text](images/README/image-11.png)
+## Connecting your local repository to GitHub
 
-And you can just follow the instructions there.
-
-We already have a existing repository. So, open the folder in your terminal again and type:
+Open your project folder in the terminal and type:
 
 ```bash
-git remote add origin <you repository link>
+git remote add origin <your-repository-url>
 ```
 
-This will link your local repository to your github repository.
+Replace `<your-repository-url>` with the URL of your GitHub repository. You can copy it from the GitHub page.
 
-Now, you have to create a main branch that will hold your code.
+This command adds a remote repository and gives it the name `origin`. `origin` is just a conventional name; you could use another name if you wanted.
+
+You can check your configured remotes with:
+
+```bash
+git remote -v
+```
+
+Now, let's make sure our current branch is named `main`:
 
 ```bash
 git branch -M main
 ```
 
-> `-M` flag is used to create a main branch. In your local the main branch will be called master. You can also name it master if you prefer.
+The `-M` flag renames the current branch to `main`, even if a branch named `main` already exists. It doesn't create a second branch alongside `master`.
 
-Now, you have to push your local repository to your github repository.
+Many GitHub repositories use `main` as their default branch. You can use another name if you prefer, but we'll use `main` throughout this guide.
 
-```bash
-git push -u origin main
-```
+## Authenticating with GitHub
 
-Now before we upload the code I must confess. Present github is a pain to configure from terminal. And to make our work easier, I'm going to use [github cli](https://cli.github.com/).
+Before pushing your code, GitHub needs to know that you're allowed to access the repository.
 
-We have to install it first.
+You can authenticate using SSH keys, a personal access token, or GitHub CLI. For this tutorial, let's use the GitHub CLI because it makes authentication easier.
 
-So, If you're in windows type this:
+Install it first.
 
-```bash
+On Windows, you can use:
+
+```powershell
 winget install --id GitHub.cli
 ```
 
-Or, If you're in Ubunutu type this:
+On Ubuntu, you can install the package with:
 
 ```bash
-sudo apt install gh  
+sudo apt install gh
 ```
 
-Now, WE have to set our github login details.
+For other operating systems or installation methods, check the [official GitHub CLI installation guide](https://github.com/cli/cli#installation).
+
+Now run:
 
 ```bash
 gh auth login
 ```
 
-You'll be promted some questions. 
+You'll be prompted with a few questions. A typical setup looks like this:
 
-- Choose `github.com`
-- Then choose `HTTPS`
-- Then choose `Yes`
-- Then choose `Open in browser/login in browser`
-- Now follow the instructions there.
-  - Copy the token.
-  - Press enter and your browser should open a new page for authorization.
-  - Paste the token you just copied and conitnue. Authorize the device.
-  - Finally press enter in the terminal and done.
+- Choose `GitHub.com`.
+- Choose `HTTPS`.
+- When asked whether you want to authenticate Git with your GitHub credentials, choose `Yes`.
+- Choose to log in through a web browser.
+- Follow the instructions shown in your terminal.
+- If a one-time code is displayed, copy it and enter it in the browser page that opens.
+- Authorize GitHub CLI.
 
-We can now upload our code to github.
+Once the process is complete, GitHub CLI is authenticated and can configure Git to use that authentication method.
+
+## Pushing your code to GitHub
+
+Now we're ready to upload our local commits to GitHub.
 
 ```bash
 git push -u origin main
 ```
 
+Let's break that down:
 
-And done.
+- `git push` sends your local commits to a remote repository.
+- `origin` is the name of the remote we configured earlier.
+- `main` is the branch we're pushing.
+- `-u` sets the upstream branch. This connects your local `main` branch to `origin/main`, so future pushes and pulls can usually be done with just `git push` and `git pull`.
 
-Now go to github in the browser and open your repository. You should see an exact copy of your local repository.
+And done!
 
-Now, you can do your commits and when you want you can push your changes to github to save them and use anywhere.
+Open your repository on GitHub. You should see your project files there.
 
-# Using git with vscode
+From now on, you can make changes, stage them, and commit them locally. Whenever you want to share those commits with GitHub, run:
 
-If you use vs code as your default work environment, vscode comes built in with a nice version control manager in the sidebar.
+```bash
+git push
+```
 
-You can press `ctrl+g` or `ctrl+shift+g` to open the version control manager.
+Remember, committing and pushing are two different things. A commit saves your changes locally. A push sends your commits to the remote repository.
 
-It only works if your pc has a git already installed. Vscode should automatically detect if you have git installed properly in your system.
+# Branching
 
-Almost everything works the same. You can see the files that are being tracked, stage files, commit files and almost every feature is there with nice GUI like buttons.
+Now that we understand commits, let's talk about one of Git's most useful features: **branching**.
 
-I use it a lot because I can see everything in single palce and I dont have remember a lot of git commands.
+Imagine you're building a website. Your `main` branch contains the version of the project that currently works.
 
+Suddenly, you want to add a login system.
+
+Would you start changing the main version of your project directly? You could, but what if you break something? What if the login system takes three days to finish?
+
+You probably don't want half-finished code sitting in the version of your project that everyone else is using.
+
+This is where branches come in.
+
+## So, what is a branch?
+
+A branch is basically an independent line of development.
+
+You can create a new branch from your current branch and start making changes there. Your original branch stays where it is while you work on the new one.
+
+Think of it like this:
+
+```mermaid
+gitGraph
+    commit id: "Initial project"
+    commit id: "Homepage"
+    branch login-feature
+    checkout login-feature
+    commit id: "Login page"
+    commit id: "Login logic"
+    checkout main
+    commit id: "Fix homepage"
+```
+
+In this example:
+
+- `main` is our original branch.
+- We created a new branch called `login-feature`.
+- We added the login page and login logic on that branch.
+- Meanwhile, `main` continued to receive its own changes.
+
+The two branches now have different histories after the point where they split.
+
+The important thing to understand is that a branch is not a completely separate copy of your entire project folder. Git branches are lightweight pointers to commits. When you switch branches, Git updates the files in your working directory to match the branch you're switching to.
+
+## Creating a branch
+
+Let's create a branch for our login feature.
+
+```bash
+git branch login-feature
+```
+
+This creates a new branch named `login-feature`.
+
+But there's something important: **creating a branch does not automatically switch you to it.**
+
+You can see all your local branches with:
+
+```bash
+git branch
+```
+
+The branch with an asterisk (`*`) is the branch you're currently on.
+
+To switch to the new branch, run:
+
+```bash
+git switch login-feature
+```
+
+You can also create a branch and switch to it in one command:
+
+```bash
+git switch -c login-feature
+```
+
+This is the command you'll probably use most often when starting a new feature.
+
+> Older tutorials often use `git checkout` for both creating and switching branches. It still works, but `git switch` is a more beginner-friendly command specifically for switching branches.
+
+## Working on a branch
+
+Now that we're on `login-feature`, let's make some changes.
+
+Create a file named `login.py` and write some code in it.
+
+Then stage and commit the changes:
+
+```bash
+git add login.py
+git commit -m "Add login functionality"
+```
+
+That commit belongs to the branch you're currently on: `login-feature`.
+
+Your `main` branch hasn't received this commit. If you switch back to `main`, the `login.py` file won't be there (assuming it wasn't already present on `main`).
+
+```bash
+git switch main
+```
+
+You can switch back whenever you want:
+
+```bash
+git switch login-feature
+```
+
+This is the whole point of branching: you can work on a feature without mixing its unfinished commits into your main line of development.
+
+## How do branches come together?
+
+Creating branches is useful, but eventually you'll want to bring your finished work back into `main`.
+
+This process is called **merging**.
+
+Let's say we have this situation:
+
+```mermaid
+gitGraph
+    commit id: "Initial"
+    commit id: "Homepage"
+    branch login-feature
+    checkout login-feature
+    commit id: "Login page"
+    commit id: "Login logic"
+    checkout main
+    commit id: "Update homepage"
+```
+
+Our login feature is ready, and we want to bring it into `main`.
+
+First, switch to the branch that should receive the changes:
+
+```bash
+git switch main
+```
+
+Then merge the feature branch into it:
+
+```bash
+git merge login-feature
+```
+
+Notice the order: we switched to `main` first, then merged `login-feature`.
+
+In plain English, we're telling Git:
+
+"Take the changes from `login-feature` and integrate them into the branch I'm currently on."
+
+If Git can combine the changes automatically, the merge will complete without any extra work.
+
+The resulting history might look like this:
+
+```mermaid
+gitGraph
+    commit id: "Initial"
+    commit id: "Homepage"
+    branch login-feature
+    checkout login-feature
+    commit id: "Login page"
+    commit id: "Login logic"
+    checkout main
+    commit id: "Update homepage"
+    merge login-feature id: "Merge login feature"
+```
+
+Now `main` contains the login feature as well.
+
+Depending on the situation, Git may perform a fast-forward merge instead of creating a separate merge commit. The important part is that the feature branch's changes are now integrated into `main`.
+
+## What about merge conflicts?
+
+Sometimes two branches change the same part of the same file.
+
+For example:
+
+- You change the login button text to `Sign in` on `main`.
+- Your friend changes that exact line to `Log in` on `login-feature`.
+
+When Git tries to merge the branches, it may not know which version you intended to keep.
+
+This is called a **merge conflict**.
+
+Don't panic. A merge conflict doesn't mean your project is destroyed. It simply means Git needs you to decide how those changes should be combined.
+
+Git will mark the conflicting section in the affected file. Open it, decide what the final code should look like, remove the conflict markers, and save the file.
+
+Then stage the resolved file and complete the merge:
+
+```bash
+git add <resolved-file>
+git commit
+```
+
+Git may provide a default merge commit message for you.
+
+If you want to cancel a merge while it is still in progress, you can usually run:
+
+```bash
+git merge --abort
+```
+
+## A beginner-friendly branching workflow
+
+You don't need a complicated branching strategy when you're starting out.
+
+For a personal project or a small team, this simple workflow is enough:
+
+1. Keep `main` as the branch containing the version of the project you want to keep stable.
+2. Whenever you start a new feature or bug fix, create a separate branch.
+3. Make changes and commit them on that branch.
+4. Test your work.
+5. Switch back to `main` and merge the feature branch.
+6. Push the updated `main` branch to GitHub.
+
+Here's the workflow visually:
+
+```mermaid
+flowchart TD
+    A["Start with main"] --> B["Create a feature branch"]
+    B --> C["Make changes"]
+    C --> D["Stage and commit"]
+    D --> E{"Feature finished and tested?"}
+    E -->|"No"| C
+    E -->|"Yes"| F["Switch back to main"]
+    F --> G["Merge feature branch"]
+    G --> H["Push main to GitHub"]
+```
+
+The commands for this workflow look like:
+
+```bash
+# Start from the main branch
+git switch main
+
+# Create a branch for your new feature
+git switch -c add-login
+
+# Make changes, then stage and commit them
+git add .
+git commit -m "Add login functionality"
+
+# Once the feature is ready, return to main
+git switch main
+
+# Merge the feature into main
+git merge add-login
+
+# Push the updated main branch to GitHub
+git push
+```
+
+You can delete the feature branch after merging if you don't need it anymore:
+
+```bash
+git branch -d add-login
+```
+
+This deletes the local branch, not the commits that are now part of `main`.
+
+If you also pushed the feature branch to GitHub, you can delete the remote branch with:
+
+```bash
+git push origin --delete add-login
+```
+
+### A few commands worth remembering
+
+| Command | What it does |
+|---|---|
+| `git branch` | Lists your local branches |
+| `git branch <name>` | Creates a branch |
+| `git switch <name>` | Switches to a branch |
+| `git switch -c <name>` | Creates and switches to a branch |
+| `git merge <name>` | Merges the named branch into your current branch |
+| `git branch -d <name>` | Deletes a merged local branch |
+| `git push -u origin <name>` | Pushes a branch and sets its upstream |
+
+One last thing: you don't need to create a new branch for every tiny change. Branches are most useful when you're working on a feature, bug fix, experiment, or any piece of work that you want to keep separate until it's ready.
+
+For now, remember this simple idea:
+
+**`main` is where your stable work lives. A feature branch is where you experiment and build something new. When it's ready, merge it back.**
+
+# Using Git with VS Code
+
+If you use VS Code as your default development environment, you'll be happy to know that it comes with a built-in Git manager in the sidebar called **Source Control**.
+
+You can open it with:
+
+```text
+Ctrl + Shift + G
+```
+
+It only works if Git is installed on your computer. VS Code should automatically detect Git if it's installed properly.
+
+Almost everything we've done so far is available through this interface. You can:
+
+- See which files have changed.
+- Stage and unstage files.
+- Write commit messages and commit changes.
+- Create and switch branches.
+- Resolve merge conflicts.
+- Push and pull changes.
+
+I use it a lot because I can see everything in one place, and I don't have to remember every single Git command.
+
+Still, I'd recommend learning the basic commands even if you use a GUI. Understanding what's happening behind those buttons will save you a lot of confusion when something goes wrong.
