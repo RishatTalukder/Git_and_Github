@@ -744,6 +744,177 @@ For now, remember this simple idea:
 
 **`main` is where your stable work lives. A feature branch is where you experiment and build something new. When it's ready, merge it back.**
 
+# Git Stashing
+
+Imagine you're working on a new feature on your `login-feature` branch. You've made a bunch of changes, but you're not ready to commit them yet.
+
+Suddenly, your friend messages you:
+
+"Hey, there's a critical bug on the main branch. Can you fix it right now?"
+
+You try switching to `main`:
+
+```bash
+git switch main
+```
+
+But Git might refuse because switching branches could overwrite the uncommitted changes in your working directory.
+
+So, what do you do? Do you make a commit even though your work isn't ready?
+
+Nope. This is where **Git stash** comes in.
+
+## What is Git stash?
+
+Stashing lets you temporarily put away changes that you haven't committed yet. Git saves those changes in a stash and cleans up your working directory, allowing you to switch branches and work on something else.
+
+Think of it as putting your unfinished work in a drawer so you can come back to it later.
+
+Here's the basic idea:
+
+```mermaid
+flowchart TD
+    A["Working directory<br/>Uncommitted changes"] -->|"git stash"| B["Stash<br/>Temporarily saved changes"]
+    A --> C["Clean working directory"]
+    C --> D["Switch branches / do other work"]
+    D --> E["Return to your original branch"]
+    B -->|"git stash pop"| F["Restore your changes"]
+```
+
+## Stashing your changes
+
+Let's say you're on `login-feature` and you've modified `login.py`, but you don't want to commit those changes yet.
+
+Simply run:
+
+```bash
+git stash
+```
+
+Git will save your tracked, uncommitted changes and clean them out of your working directory.
+
+Now you can safely switch to another branch:
+
+```bash
+git switch main
+```
+
+You can fix that bug, commit your fix, and then return to your feature branch:
+
+```bash
+git switch login-feature
+```
+
+Your unfinished changes are still safely stored in the stash. You just need to bring them back.
+
+## Restoring stashed changes
+
+There are two commands worth knowing:
+
+### 1. `git stash apply`
+
+```bash
+git stash apply
+```
+
+This restores the most recently stashed changes, but **keeps the stash entry**. You can apply it again later if you need to.
+
+### 2. `git stash pop`
+
+```bash
+git stash pop
+```
+
+This restores the most recently stashed changes and removes that stash entry if the restoration succeeds.
+
+So, what's the difference?
+
+- `git stash apply`: Restore the changes, keep the stash.
+- `git stash pop`: Restore the changes, remove the stash entry after a successful restore.
+
+Most of the time, `git stash pop` is what you'll want when you're simply taking your work out of the drawer.
+
+## What if I have multiple stashes?
+
+You can stash changes multiple times. Git keeps a list of your stashes.
+
+To see them, run:
+
+```bash
+git stash list
+```
+
+You'll see something similar to:
+
+```text
+stash@{0}: WIP on login-feature: ...
+stash@{1}: WIP on main: ...
+```
+
+`stash@{0}` is the most recent stash. The number increases for older entries.
+
+You can restore a specific stash by providing its reference:
+
+```bash
+git stash apply stash@{1}
+```
+
+Or remove a particular stash without applying it:
+
+```bash
+git stash drop stash@{1}
+```
+
+Be careful with `drop`: it deletes that stash entry.
+
+## Giving your stash a name
+
+If you're creating multiple stashes, the default messages can get confusing.
+
+You can add a descriptive message when stashing:
+
+```bash
+git stash push -m "unfinished login form"
+```
+
+Now the stash list will show your message, making it easier to identify what you saved.
+
+## What about untracked files?
+
+By default, `git stash` saves changes to files Git already knows about. If you've created a brand-new, untracked file, it won't be included.
+
+To stash untracked files as well, use:
+
+```bash
+git stash -u
+```
+
+Or, with a message:
+
+```bash
+git stash push -u -m "unfinished login feature"
+```
+
+The `-u` flag means `--include-untracked`.
+
+## A few commands worth remembering
+
+| Command | What it does |
+|---|---|
+| `git stash` | Stashes changes to tracked files |
+| `git stash -u` | Stashes tracked changes and untracked files |
+| `git stash push -m "message"` | Stashes changes with a descriptive message |
+| `git stash list` | Lists your saved stashes |
+| `git stash apply` | Restores the latest stash but keeps it |
+| `git stash pop` | Restores the latest stash and removes it if successful |
+| `git stash drop` | Removes a stash entry |
+| `git stash apply stash@{1}` | Applies a specific stash |
+
+One important thing to remember: **stashing is temporary storage, not a replacement for committing your work.** Your stashes are stored locally in your Git repository; they aren't pushed to GitHub like commits are.
+
+So, if you have unfinished work and need to switch context quickly, stash it. When you're ready to continue, bring it back.
+
+
 # Using Git with VS Code
 
 If you use VS Code as your default development environment, you'll be happy to know that it comes with a built-in Git manager in the sidebar called **Source Control**.
