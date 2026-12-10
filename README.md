@@ -24,7 +24,7 @@ You're all good to go.
 
 # What are Git and GitHub?
 
-Git is a **distributed version control system**. Emphasis on *distributed*.
+Git is a **distributed version control system**. Emphasis on _distributed_.
 
 GitHub is a platform for hosting Git repositories.
 
@@ -728,15 +728,15 @@ git push origin --delete add-login
 
 ### A few commands worth remembering
 
-| Command | What it does |
-|---|---|
-| `git branch` | Lists your local branches |
-| `git branch <name>` | Creates a branch |
-| `git switch <name>` | Switches to a branch |
-| `git switch -c <name>` | Creates and switches to a branch |
-| `git merge <name>` | Merges the named branch into your current branch |
-| `git branch -d <name>` | Deletes a merged local branch |
-| `git push -u origin <name>` | Pushes a branch and sets its upstream |
+| Command                     | What it does                                     |
+| --------------------------- | ------------------------------------------------ |
+| `git branch`                | Lists your local branches                        |
+| `git branch <name>`         | Creates a branch                                 |
+| `git switch <name>`         | Switches to a branch                             |
+| `git switch -c <name>`      | Creates and switches to a branch                 |
+| `git merge <name>`          | Merges the named branch into your current branch |
+| `git branch -d <name>`      | Deletes a merged local branch                    |
+| `git push -u origin <name>` | Pushes a branch and sets its upstream            |
 
 One last thing: you don't need to create a new branch for every tiny change. Branches are most useful when you're working on a feature, bug fix, experiment, or any piece of work that you want to keep separate until it's ready.
 
@@ -899,112 +899,333 @@ The `-u` flag means `--include-untracked`.
 
 ## A few commands worth remembering
 
-| Command | What it does |
-|---|---|
-| `git stash` | Stashes changes to tracked files |
-| `git stash -u` | Stashes tracked changes and untracked files |
-| `git stash push -m "message"` | Stashes changes with a descriptive message |
-| `git stash list` | Lists your saved stashes |
-| `git stash apply` | Restores the latest stash but keeps it |
-| `git stash pop` | Restores the latest stash and removes it if successful |
-| `git stash drop` | Removes a stash entry |
-| `git stash apply stash@{1}` | Applies a specific stash |
+| Command                       | What it does                                           |
+| ----------------------------- | ------------------------------------------------------ |
+| `git stash`                   | Stashes changes to tracked files                       |
+| `git stash -u`                | Stashes tracked changes and untracked files            |
+| `git stash push -m "message"` | Stashes changes with a descriptive message             |
+| `git stash list`              | Lists your saved stashes                               |
+| `git stash apply`             | Restores the latest stash but keeps it                 |
+| `git stash pop`               | Restores the latest stash and removes it if successful |
+| `git stash drop`              | Removes a stash entry                                  |
+| `git stash apply stash@{1}`   | Applies a specific stash                               |
 
 One important thing to remember: **stashing is temporary storage, not a replacement for committing your work.** Your stashes are stored locally in your Git repository; they aren't pushed to GitHub like commits are.
 
 So, if you have unfinished work and need to switch context quickly, stash it. When you're ready to continue, bring it back.
 
+# Git Rebase
+
+So far, we've seen how `git merge` allows us to combine changes from
+different branches. But there's another way to do that: **Git Rebase**.
+
+Rebasing is another method of integrating changes from one branch into
+another. Instead of creating a merge commit, Git takes the commits from
+your current branch and replays them on top of another branch.
+
+## Understanding Rebase
+
+Imagine you're working on a feature branch while someone else is making
+changes to `main`.
+
+Initially, your Git history might look something like this:
+
+```mermaid
+gitGraph
+    commit id: "A"
+    commit id: "B"
+    branch feature
+    commit id: "C"
+    checkout main
+    commit id: "D"
+```
+
+Here: - `A` and `B` are commits shared by both branches. - `C` is a
+commit made on the `feature` branch. - `D` is a new commit made on the
+`main` branch.
+
+Suppose you want to bring the latest changes from `main` into your
+`feature` branch. You can use `git rebase`.
+
+First, switch to your feature branch:
+
+```bash
+git switch feature
+```
+
+Then run:
+
+```bash
+git rebase main
+```
+
+Git takes the commits from your `feature` branch that aren't present in
+`main` and replays them on top of the latest commit from `main`.
+
+The history will now look like this:
+
+```mermaid
+gitGraph
+    commit id: "A"
+    commit id: "B"
+    commit id: "D"
+    commit id: "C'"
+```
+
+Notice that `C'` represents a new commit containing the changes from the
+original commit `C`. The changes are essentially the same, but the
+commit has a new identity because Git created a new commit while
+replaying it.
+
+And that's the basic idea behind rebasing!
+
+## Rebase vs Merge
+
+Both `git merge` and `git rebase` help you integrate changes from
+different branches, but they do it differently.
+
+### Using Merge
+
+When you merge one branch into another, Git combines their histories.
+
+For example:
+
+```bash
+git switch feature
+git merge main
+```
+
+If both branches have diverged, Git will generally create a new merge
+commit to connect their histories.
+
+The resulting history might look like this:
+
+```mermaid
+gitGraph
+    commit id: "A"
+    commit id: "B"
+    branch feature
+    commit id: "C"
+    checkout main
+    commit id: "D"
+    checkout feature
+    merge main id: "Merge"
+```
+
+Merge preserves the original commits and records the fact that two
+branches were combined.
+
+### Using Rebase
+
+With rebase:
+
+```bash
+git switch feature
+git rebase main
+```
+
+Git replays your feature branch's commits on top of the latest commit
+from `main`.
+
+The resulting history looks like this:
+
+```mermaid
+gitGraph
+    commit id: "A"
+    commit id: "B"
+    commit id: "D"
+    commit id: "C'"
+```
+
+This creates a more linear history without an additional merge commit.
+
+### What's the Actual Difference?
+
+| Git Merge                          | Git Rebase                                                        |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| Combines two branch histories.     | Replays commits on top of another branch.                         |
+| Preserves existing commits.        | Creates new commits with new identities for the replayed commits. |
+| May create a merge commit.         | Does not create a merge commit for the rebase itself.             |
+| Preserves the branching history.   | Produces a more linear history.                                   |
+| Usually safer for shared branches. | Requires care when working with shared branches.                  |
+
+Neither approach is universally better. They simply serve different
+purposes.
+
+## Handling Rebase Conflicts
+
+Just like merging, rebasing can also produce conflicts.
+
+For example, if both branches modify the same part of a file, Git might
+not know which changes to keep. When that happens, Git pauses the rebase
+and asks you to resolve the conflicts.
+
+You can check the conflicted files using:
+
+```bash
+git status
+```
+
+After resolving the conflicts manually, stage the resolved files:
+
+```bash
+git add <file>
+```
+
+Then continue the rebase:
+
+```bash
+git rebase --continue
+```
+
+If you decide that you don't want to continue with the rebase, you can
+cancel it:
+
+```bash
+git rebase --abort
+```
+
+Git will return your branch to the state it was in before the rebase
+started.
+
+## Important: Don't Rebase Shared Commits!
+
+This is probably the most important thing to remember about rebasing.
+
+Rebase rewrites commit history. That means the commits being replayed
+receive new commit IDs.
+
+If you've already pushed those commits to GitHub and someone else is
+working with them, rebasing can cause problems for your collaborators.
+
+For example, imagine you've pushed your feature branch and another
+developer has based their work on your commits. If you rebase and
+force-push your rewritten history, their local history may no longer
+match the updated remote history.
+
+As a beginner, follow this simple rule:
+
+**Rebase your local, unpublished commits. Avoid rebasing commits that
+other people may already be using.**
+
+If you've rebased commits that were already pushed, updating the remote
+branch may require a force push:
+
+```bash
+git push --force-with-lease
+```
+
+`--force-with-lease` is generally safer than `--force` because it checks
+whether the remote branch has changed unexpectedly before overwriting
+it. However, it can still overwrite other people's work if used
+carelessly.
+
+## So, When Should You Use Merge or Rebase?
+
+- **Use merge** when you want to combine branches while preserving
+  their original branching history. It's a good choice for integrating
+  shared work.
+- **Use rebase** when you want to update your local feature branch
+  with the latest changes from another branch and keep the history
+  linear.
+
+For now, don't worry too much about choosing the perfect approach.
+Understanding what each command does is more important than memorizing
+when to use it.
+
+And remember: `git merge` preserves history, while `git rebase` rewrites
+the history of the commits being replayed.
 
 # Git & GitHub Cheat Sheet
 
 ## 1. Installation & Configuration
 
-| Command | Description |
-|---|---|
-| `git --version` | Check installed Git version |
-| `git config --global user.name "Your Name"` | Set your Git username |
-| `git config --global user.email "you@email.com"` | Set your Git email |
-| `git config --list` | View Git configurations |
+| Command                                          | Description                 |
+| ------------------------------------------------ | --------------------------- |
+| `git --version`                                  | Check installed Git version |
+| `git config --global user.name "Your Name"`      | Set your Git username       |
+| `git config --global user.email "you@email.com"` | Set your Git email          |
+| `git config --list`                              | View Git configurations     |
 
 ## 2. Repository Basics
 
-| Command | Description |
-|---|---|
-| `git init` | Initialize a new Git repository |
-| `git clone <url>` | Clone an existing repository |
-| `git status` | Check the current repository status |
-| `git add <file>` | Stage a specific file |
-| `git add .` | Stage changes in the current directory |
-| `git commit -m "message"` | Commit staged changes |
-| `git log` | View commit history |
-| `git log --oneline` | View compact commit history |
-| `git diff` | View unstaged changes |
-| `git diff --staged` | View staged changes |
+| Command                   | Description                            |
+| ------------------------- | -------------------------------------- |
+| `git init`                | Initialize a new Git repository        |
+| `git clone <url>`         | Clone an existing repository           |
+| `git status`              | Check the current repository status    |
+| `git add <file>`          | Stage a specific file                  |
+| `git add .`               | Stage changes in the current directory |
+| `git commit -m "message"` | Commit staged changes                  |
+| `git log`                 | View commit history                    |
+| `git log --oneline`       | View compact commit history            |
+| `git diff`                | View unstaged changes                  |
+| `git diff --staged`       | View staged changes                    |
 
 ## 3. Undoing & Removing Changes
 
-| Command | Description |
-|---|---|
-| `git restore <file>` | Discard unstaged changes in a file |
-| `git restore --staged <file>` | Remove a file from the staging area |
-| `git reset --soft HEAD~1` | Undo the last commit but keep changes staged |
-| `git reset --mixed HEAD~1` | Undo the last commit and unstage changes |
-| `git reset --hard HEAD~1` | Undo the last commit and discard its changes |
-| `git rm <file>` | Remove a file and stage its deletion |
-| `git rm --cached <file>` | Stop tracking a file but keep it locally |
+| Command                       | Description                                  |
+| ----------------------------- | -------------------------------------------- |
+| `git restore <file>`          | Discard unstaged changes in a file           |
+| `git restore --staged <file>` | Remove a file from the staging area          |
+| `git reset --soft HEAD~1`     | Undo the last commit but keep changes staged |
+| `git reset --mixed HEAD~1`    | Undo the last commit and unstage changes     |
+| `git reset --hard HEAD~1`     | Undo the last commit and discard its changes |
+| `git rm <file>`               | Remove a file and stage its deletion         |
+| `git rm --cached <file>`      | Stop tracking a file but keep it locally     |
 
 **Warning:** `git reset --hard` permanently discards uncommitted changes. Use it carefully.
 
 ## 4. Branching
 
-| Command | Description |
-|---|---|
-| `git branch` | List local branches |
-| `git branch <name>` | Create a new branch |
-| `git switch <name>` | Switch to another branch |
-| `git switch -c <name>` | Create and switch to a new branch |
-| `git branch -M main` | Rename the current branch to `main` |
-| `git merge <branch>` | Merge a branch into the current branch |
-| `git branch -d <name>` | Delete a merged local branch |
-| `git branch -D <name>` | Force-delete a local branch |
+| Command                | Description                            |
+| ---------------------- | -------------------------------------- |
+| `git branch`           | List local branches                    |
+| `git branch <name>`    | Create a new branch                    |
+| `git switch <name>`    | Switch to another branch               |
+| `git switch -c <name>` | Create and switch to a new branch      |
+| `git branch -M main`   | Rename the current branch to `main`    |
+| `git merge <branch>`   | Merge a branch into the current branch |
+| `git branch -d <name>` | Delete a merged local branch           |
+| `git branch -D <name>` | Force-delete a local branch            |
 
 ## 5. Git Stashing
 
-| Command | Description |
-|---|---|
-| `git stash` | Temporarily save tracked changes |
-| `git stash -u` | Stash tracked changes and untracked files |
-| `git stash push -m "message"` | Stash changes with a custom message |
-| `git stash list` | List all saved stashes |
-| `git stash apply` | Restore the latest stash but keep it |
-| `git stash pop` | Restore the latest stash and remove it if successful |
-| `git stash apply stash@{1}` | Apply a specific stash |
-| `git stash drop stash@{0}` | Delete a specific stash |
-| `git stash clear` | Delete all stashes |
+| Command                       | Description                                          |
+| ----------------------------- | ---------------------------------------------------- |
+| `git stash`                   | Temporarily save tracked changes                     |
+| `git stash -u`                | Stash tracked changes and untracked files            |
+| `git stash push -m "message"` | Stash changes with a custom message                  |
+| `git stash list`              | List all saved stashes                               |
+| `git stash apply`             | Restore the latest stash but keep it                 |
+| `git stash pop`               | Restore the latest stash and remove it if successful |
+| `git stash apply stash@{1}`   | Apply a specific stash                               |
+| `git stash drop stash@{0}`    | Delete a specific stash                              |
+| `git stash clear`             | Delete all stashes                                   |
 
 ## 6. GitHub & Remote Repositories
 
-| Command | Description |
-|---|---|
-| `git remote -v` | List configured remote repositories |
-| `git remote add origin <url>` | Connect a remote repository |
-| `git remote remove origin` | Remove a remote connection |
-| `git push` | Push commits to the upstream branch |
-| `git push -u origin main` | Push a branch and set its upstream |
-| `git pull` | Fetch and integrate remote changes |
-| `git fetch` | Download remote changes without integrating them |
-| `git push origin <branch>` | Push a specific branch |
-| `git push origin --delete <branch>` | Delete a remote branch |
+| Command                             | Description                                      |
+| ----------------------------------- | ------------------------------------------------ |
+| `git remote -v`                     | List configured remote repositories              |
+| `git remote add origin <url>`       | Connect a remote repository                      |
+| `git remote remove origin`          | Remove a remote connection                       |
+| `git push`                          | Push commits to the upstream branch              |
+| `git push -u origin main`           | Push a branch and set its upstream               |
+| `git pull`                          | Fetch and integrate remote changes               |
+| `git fetch`                         | Download remote changes without integrating them |
+| `git push origin <branch>`          | Push a specific branch                           |
+| `git push origin --delete <branch>` | Delete a remote branch                           |
 
 ## 7. GitHub CLI
 
-| Command | Description |
-|---|---|
-| `gh auth login` | Authenticate with GitHub |
-| `gh auth status` | Check authentication status |
-| `gh repo create` | Create a GitHub repository |
-| `gh repo clone <repo>` | Clone a GitHub repository |
-| `gh repo view` | View repository information |
+| Command                | Description                 |
+| ---------------------- | --------------------------- |
+| `gh auth login`        | Authenticate with GitHub    |
+| `gh auth status`       | Check authentication status |
+| `gh repo create`       | Create a GitHub repository  |
+| `gh repo clone <repo>` | Clone a GitHub repository   |
+| `gh repo view`         | View repository information |
 
 ## 8. Useful Tips
 
@@ -1057,4 +1278,3 @@ git merge new-feature
 # Push changes to GitHub
 git push
 ```
-
