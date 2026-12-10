@@ -1164,17 +1164,17 @@ the history of the commits being replayed.
 
 ## 3. Undoing & Removing Changes
 
-| Command                       | Description                                  |
-| ----------------------------- | -------------------------------------------- |
-| `git restore <file>`          | Discard unstaged changes in a file           |
-| `git restore --staged <file>` | Remove a file from the staging area          |
-| `git reset --soft HEAD~1`     | Undo the last commit but keep changes staged |
-| `git reset --mixed HEAD~1`    | Undo the last commit and unstage changes     |
-| `git reset --hard HEAD~1`     | Undo the last commit and discard its changes |
-| `git rm <file>`               | Remove a file and stage its deletion         |
-| `git rm --cached <file>`      | Stop tracking a file but keep it locally     |
+| Command                       | Description                                                   |
+| ----------------------------- | ------------------------------------------------------------- |
+| `git restore <file>`          | Discard unstaged changes in a file                            |
+| `git restore --staged <file>` | Remove a file from the staging area                           |
+| `git reset --soft HEAD~1`     | Undo the last commit but keep changes staged                  |
+| `git reset --mixed HEAD~1`    | Undo the last commit and unstage changes                      |
+| `git reset --hard HEAD~1`     | Reset to the previous commit and discard working tree changes |
+| `git rm <file>`               | Remove a file and stage its deletion                          |
+| `git rm --cached <file>`      | Stop tracking a file but keep it locally                      |
 
-**Warning:** `git reset --hard` permanently discards uncommitted changes. Use it carefully.
+**Warning:** `git reset --hard` can permanently discard uncommitted changes. Use it carefully.
 
 ## 4. Branching
 
@@ -1189,7 +1189,26 @@ the history of the commits being replayed.
 | `git branch -d <name>` | Delete a merged local branch           |
 | `git branch -D <name>` | Force-delete a local branch            |
 
-## 5. Git Stashing
+## 5. Git Rebase
+
+| Command                 | Description                                                     |
+| ----------------------- | --------------------------------------------------------------- |
+| `git rebase <branch>`   | Replay current branch commits on top of another branch          |
+| `git rebase main`       | Replay current branch commits on top of `main`                  |
+| `git rebase --continue` | Continue a rebase after resolving conflicts                     |
+| `git rebase --abort`    | Cancel the ongoing rebase and restore the original branch state |
+
+**Important:** Rebase rewrites commit history by creating new commit identities. Avoid rebasing commits that have already been shared with other developers.
+
+If you've rebased commits that were already pushed, updating the remote branch may require:
+
+```bash
+git push --force-with-lease
+```
+
+Use this carefully, especially when collaborating with others.
+
+## **6. Git Stashing**
 
 | Command                       | Description                                          |
 | ----------------------------- | ---------------------------------------------------- |
@@ -1203,7 +1222,7 @@ the history of the commits being replayed.
 | `git stash drop stash@{0}`    | Delete a specific stash                              |
 | `git stash clear`             | Delete all stashes                                   |
 
-## 6. GitHub & Remote Repositories
+## **7. GitHub & Remote Repositories**
 
 | Command                             | Description                                      |
 | ----------------------------------- | ------------------------------------------------ |
@@ -1217,7 +1236,7 @@ the history of the commits being replayed.
 | `git push origin <branch>`          | Push a specific branch                           |
 | `git push origin --delete <branch>` | Delete a remote branch                           |
 
-## 7. GitHub CLI
+## **8. GitHub CLI**
 
 | Command                | Description                 |
 | ---------------------- | --------------------------- |
@@ -1227,17 +1246,18 @@ the history of the commits being replayed.
 | `gh repo clone <repo>` | Clone a GitHub repository   |
 | `gh repo view`         | View repository information |
 
-## 8. Useful Tips
+## **9. Useful Tips**
 
 - **Commit frequently:** Make small, meaningful commits instead of one giant commit.
 - **Write meaningful messages:** Explain what you changed in your commit messages.
 - **Use branches:** Keep new features and bug fixes separate from your main branch.
 - **Pull before pushing:** In collaborative projects, synchronize with remote changes before pushing.
-- **Use `.gitignore`:** Avoid committing unnecessary files, build directories, virtual environments, and secrets.
+- **Use&#x20;**`.gitignore`**:** Avoid committing unnecessary files, build directories, virtual environments, and secrets.
 - **Don't commit secrets:** Never push API keys, passwords, or private credentials to GitHub.
 - **Understand the difference:** `commit` saves changes locally, while `push` sends commits to a remote repository.
+- **Be careful with history rewriting:** Commands like `git reset --hard` and `git rebase` can have significant consequences.
 
-### The Basic Git Workflow
+### **The Basic Git Workflow**
 
 ```bash
 # Initialize a repository
